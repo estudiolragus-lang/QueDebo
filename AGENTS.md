@@ -3,21 +3,30 @@
 Guía para agentes de IA (y personas) que trabajan en este repositorio.
 
 ## Proyecto
-**QueDebo** es una aplicación móvil para grupos de amigos: registrar gastos
+
+**QueDebo** es una PWA para grupos de amigos. Permite registrar gastos
 compartidos, calcular saldos y simplificar quién le debe a quién.
 
+Debe poder usarse desde el navegador e instalarse desde la web en dispositivos
+compatibles. Priorizamos la experiencia en celulares.
+
 ## Estado actual
+
 - Etapa: definición. Todavía no hay código.
-- Decidido: React Native (Expo) + TypeScript.
-- **Pendiente (lo decide el equipo):** backend, estructura de carpetas y
-  manejo de montos. No tomar decisiones sobre estos temas por cuenta propia.
+- Decidido: QueDebo será una aplicación web progresiva (PWA) que se podrá usar desde el navegador e instalar en dispositivos compatibles.
+- Tecnologías elegidas: React y TypeScript para la interfaz web, Python para los cálculos de gastos y saldos, y PostgreSQL como base de datos del backend.
+- Pendiente: la estructura de carpetas, el manejo de montos y los demás detalles de implementación del backend.
+
+No tomar decisiones por cuenta propia. Consultar al equipo antes de resolver cualquier punto pendiente.
 
 ## Reglas generales para agentes
-- Crear ramas, commits y pull requests solo cuando una persona del equipo lo pida.
-- No agregar dependencias ni tomar decisiones de arquitectura sin confirmación.
-- Nunca hacer `force push`, reescribir historial compartido ni borrar ramas remotas.
-- Nunca fusionar (merge) un pull request: eso lo hace una persona.
-- Si algo de este archivo está desactualizado o no es claro, avisar en lugar de suponer.
+
+- Si el pedido es de revisión o consulta, responder con observaciones o sugerencias. Editar archivos solo cuando el pedido incluya cambios.
+- Crear ramas, hacer commits, subir cambios al remoto y abrir pull requests solo cuando una persona del equipo pida la operación correspondiente.
+- Consultar al equipo antes de agregar dependencias o tomar decisiones de arquitectura.
+- Nunca hacer `force push`, reescribir el historial compartido ni borrar ramas remotas.
+- Nunca fusionar un pull request. La fusión queda a cargo de una persona del equipo.
+- Si una regla es ambigua, parece desactualizada o contradice otra instrucción, señalar el punto concreto y consultar al equipo antes de actuar sobre él.
 
 ## Flujo de ramas
 | Rama | Propósito | Cómo recibe cambios |
@@ -26,77 +35,81 @@ compartidos, calcular saldos y simplificar quién le debe a quién.
 | `develop` | Integración | **Solo** por PR desde ramas de trabajo. Nunca commits directos. |
 | `<tipo>/<descripcion>` | Trabajo puntual | Commits del agente o la persona |
 
-1. Actualizar `develop` y crear la rama de trabajo desde ahí.
+1. Cada funcionalidad se desarrolla en su propia rama de trabajo. Si la tarea ya tiene una rama, continuar allí. Si hace falta crearla, partir de una copia local de `develop` actualizada con los cambios del remoto.
 2. Hacer los commits en la rama de trabajo.
 3. Abrir un PR con base `develop`.
 4. Cuando el equipo decide publicar una versión, se abre **un único PR
    `develop` → `main`**. Ningún otro PR apunta a `main`.
 
 ## Nombres de ramas
-Formato: `<tipo>/<descripcion-corta>`
-- Minúsculas, palabras separadas por guiones, sin acentos ni ñ.
-- Descripción breve (máximo 5 palabras aprox.).
-- Si existe un issue, incluir su número: `feature/12-crear-grupo`.
 
-| Tipo | Uso |
+Usar `<tipo>/<descripcion-corta>`. Si la tarea tiene un issue, usar
+`<tipo>/<numero>-<descripcion-corta>`.
+
+Escribir la descripción en minúsculas, sin acentos ni ñ, con palabras
+separadas por guiones. Apuntar a un máximo de cinco palabras.
+
+| Prefijo | Uso |
 |---|---|
 | `feature/` | Nueva funcionalidad |
 | `fix/` | Corrección de errores |
 | `docs/` | Documentación |
-| `refactor/` | Cambio de código sin cambiar comportamiento |
-| `test/` | Agregar o corregir pruebas |
-| `chore/` | Configuración, dependencias, herramientas, CI |
+| `refactor/` | Cambio de código que conserva el comportamiento |
+| `test/` | Pruebas nuevas o correcciones de pruebas |
+| `chore/` | Configuración, dependencias, herramientas o integración continua |
 
-Ejemplos: `feature/alta-de-gastos`, `fix/12-saldo-negativo`, `docs/agents-md`.
+Ejemplos: `feature/iniciar-sesion`, `fix/12-saldo-negativo`, `docs/agents-md`.
+
 
 ## Commits
-Formato [Conventional Commits](https://www.conventionalcommits.org/es/):
 
-    <tipo>(<ámbito opcional>): <descripción>
+Seguir el formato de [Conventional Commits](https://www.conventionalcommits.org/es/).
+Usar `<tipo>: <descripción>` o `<tipo>(<ámbito>): <descripción>`.
 
-    <cuerpo opcional: qué cambia y por qué>
+- Tipos permitidos: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `ci`.
+- Escribir la descripción en español y en presente. Empezar con minúscula,
+  omitir el punto final y usar como máximo 72 caracteres para la descripción.
+- Dedicar cada commit a un único cambio lógico.
+- Si hace falta explicar qué cambió y por qué, agregar un cuerpo después de una línea en blanco.
+- Nunca incluir secretos, credenciales ni archivos `.env`.
 
-- Tipos: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `ci`.
-- Descripción en español, en presente (`agrega`, `corrige`, `elimina`),
-  con minúscula inicial, sin punto final, máximo 72 caracteres.
-- Un commit = un cambio lógico. No mezclar temas distintos.
-- No incluir secretos, credenciales ni archivos `.env`.
-
-Ejemplos:
-- `feat(gastos): agrega formulario de alta de gasto`
-- `fix(saldos): corrige redondeo al dividir entre tres`
-- `docs: agrega AGENTS.md con reglas de trabajo`
+Ejemplos: `feat(sesion): agrega inicio de sesión`, `fix(saldos): corrige el redondeo al dividir entre tres`.
 
 ## Pull requests
-- **Base:** `develop`. Solo el PR de versión usa base `main`.
-- **Título:** mismo formato que los commits, por ejemplo `feat(grupos): permite invitar por código`.
-- **Tamaño:** un tema por PR, lo más chico posible.
-- **Descripción** (obligatoria):
 
-      ## Qué cambia
-      Resumen breve de los cambios.
+Todo PR requiere la aprobación de al menos una persona del equipo antes de fusionarse.
 
-      ## Por qué
-      Motivo o problema que resuelve.
+### PR de trabajo
 
-      ## Cómo probarlo
-      Pasos para verificar el cambio.
+- Mantener el PR enfocado en un solo tema y tan pequeño como permita el cambio.
+- Escribir el título con el formato definido en «Commits».
+- Integrar mediante *squash merge* para que cada PR quede como un commit en `develop`.
+- Usar esta plantilla para la descripción:
 
-      ## Relacionado
-      Closes #<número de issue> (si corresponde)
+```markdown
+## Qué cambia
+Resumen breve del cambio.
 
-      ## Checklist
-      - [ ] El código compila y pasa lint y tests
-      - [ ] Se actualizó la documentación si hacía falta
+## Por qué
+Problema que resuelve o motivo del cambio.
 
-- **Revisión:** todo PR requiere la aprobación de al menos una persona antes de fusionarse.
-- **Estrategia de merge:**
-  - Rama de trabajo → `develop`: *squash merge* (un commit por PR).
-  - `develop` → `main`: *merge commit*, para no desincronizar las ramas.
+## Cómo probarlo
+Pasos para verificar el resultado.
 
-### PR de versión (`develop` → `main`)
-- Título: `release: vX.Y.Z`
-- Descripción: lista de los PRs incluidos desde la versión anterior.
+## Relacionado
+Closes #<número> (solo si el PR resuelve el issue).
+
+## Checklist
+- [ ] Se verificó el cambio y se indicó el resultado. Si corresponde, se incluyeron compilación, lint y pruebas.
+- [ ] Se actualizó la documentación si hacía falta.
+```
+
+### PR de versión
+
+- Usar el título `release: vX.Y.Z`.
+- Incluir en la descripción la lista de PRs incorporados desde la versión anterior.
+- Integrar mediante *merge commit* para conservar el historial compartido entre `develop` y `main`.
 
 ## Comandos
-_Pendiente: se completa cuando exista el proyecto._
+
+Pendiente. Completar esta sección cuando existan comandos de desarrollo y verificación en el repositorio.
